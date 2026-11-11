@@ -24,7 +24,7 @@ test('draft contains catalog requirements and checkout tables in dependency orde
 });
 
 test('draft expresses flat shipping and durable uniqueness without seeding', () => {
-  assert.match(tables.get('orders'), /shipping_paise\s*=\s*6000/i);
+  assert.match(tables.get('orders'), /shipping_paise\s*=\s*7000/i);
   assert.match(tables.get('checkout_requests'), /PRIMARY KEY\s*\(scope_hash,\s*idempotency_key\)/i);
   assert.match(tables.get('payment_events'), /UNIQUE KEY\s+\w+\s*\(account_ref,environment,provider_event_id\)/i);
   assert.match(tables.get('payment_receipts'), /UNIQUE KEY\s+\w+\s*\(account_ref,environment,provider_payment_id\)/i);

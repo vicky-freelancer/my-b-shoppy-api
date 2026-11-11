@@ -45,8 +45,8 @@ test('legacy checkout records order, verifies capture, and consumes stock once',
       providerOrderId='order_test';
       return fakeResponse({id:providerOrderId,amount:body.amount,currency:'INR',notes:body.notes});
     }
-    if(url.endsWith('/orders/order_test'))return fakeResponse({id:providerOrderId,amount:16000,currency:'INR',notes:{internal_order_id:repo.order.id}});
-    if(url.endsWith('/payments/pay_test'))return fakeResponse({id:'pay_test',order_id:providerOrderId,amount:16000,currency:'INR',status:'captured',captured:true});
+    if(url.endsWith('/orders/order_test'))return fakeResponse({id:providerOrderId,amount:17000,currency:'INR',notes:{internal_order_id:repo.order.id}});
+    if(url.endsWith('/payments/pay_test'))return fakeResponse({id:'pay_test',order_id:providerOrderId,amount:17000,currency:'INR',status:'captured',captured:true});
     throw new Error('Unexpected provider URL: '+url);
   };
   const checkout=createLegacyCheckout({repo,env:{RAZORPAY_KEY_ID:'rzp_test_local',RAZORPAY_KEY_SECRET:'secret'},request});
@@ -56,10 +56,10 @@ test('legacy checkout records order, verifies capture, and consumes stock once',
     idempotency_key:'checkout-key-0001',
     customer:{customer_name:'Test Buyer',phone:'9876543210',email:'buyer@example.com',city:'Delhi',address:'1 Test Street',country:'India',notes:''},
   }},createResponse);
-  assert.equal(createResponse.body.total_paise,16000);
+  assert.equal(createResponse.body.total_paise,17000);
   assert.equal(createResponse.body.provider_order_id,'order_test');
   assert.match(createResponse.body.access_token,/^[a-f0-9]{64}$/);
-  assert.equal(repo.order.total_paise,16000);
+  assert.equal(repo.order.total_paise,17000);
   assert.equal(repo.items.length,1);
 
   const token=createResponse.body.access_token,orderId=createResponse.body.order_id;

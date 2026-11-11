@@ -400,7 +400,7 @@ CREATE TABLE orders (
 
     subtotal_paise BIGINT UNSIGNED NOT NULL,
 
-    shipping_paise BIGINT UNSIGNED NOT NULL DEFAULT 6000,
+    shipping_paise BIGINT UNSIGNED NOT NULL DEFAULT 7000,
 
     total_paise BIGINT UNSIGNED NOT NULL,
 
@@ -432,7 +432,7 @@ CREATE TABLE orders (
 
     CONSTRAINT ck_order_payment CHECK (payment_status IN ('pending','paid','review_required','closed_unpaid')),
 
-    CONSTRAINT ck_order_total CHECK (subtotal_paise BETWEEN 1 AND 999999999999 AND shipping_paise = 6000 AND CAST(total_paise AS DECIMAL(22,0)) = CAST(subtotal_paise AS DECIMAL(22,0)) + shipping_paise),
+    CONSTRAINT ck_order_total CHECK (subtotal_paise BETWEEN 1 AND 999999999999 AND shipping_paise = 7000 AND CAST(total_paise AS DECIMAL(22,0)) = CAST(subtotal_paise AS DECIMAL(22,0)) + shipping_paise),
 
     CONSTRAINT ck_order_paid_time CHECK ((payment_status = 'paid' AND paid_at IS NOT NULL) OR payment_status <> 'paid')
 
