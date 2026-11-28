@@ -27,6 +27,7 @@ const checkout = createCheckoutControl({ isReady: () => Boolean(RAZORPAY_KEY_ID 
 // so browser calls from the storefront domain must be allowed explicitly.
 const ALLOWED_ORIGINS = [
   'https://mybshoppy.com',
+  'https://www.mybshoppy.com',
   'https://admin.mybshoppy.com',
   'http://localhost:3000',
   'http://127.0.0.1:3000',

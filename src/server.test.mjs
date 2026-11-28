@@ -28,6 +28,11 @@ test('payment validation and production routing', async () => {
     });
     const health = await (await fetch(`${base}/api/health`)).json();
     assert.equal(health.mode, 'TEST');
+    for (const origin of ['https://mybshoppy.com', 'https://www.mybshoppy.com']) {
+      const response = await fetch(`${base}/api/health`, { headers: { Origin: origin } });
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('access-control-allow-origin'), origin);
+    }
     assert.equal(health.durableCheckoutReady, false);
     assert.equal((await post('razorpay-webhook', {})).status, 503);
     for (const amount of [0, -100, 99, 100.5, '100', null]) {
